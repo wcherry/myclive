@@ -1,0 +1,652 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05FF2F969DE1C7B6F3FFCAAE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DAE1B469B5657DDFEB4A91F /* SettingsView.swift */; };
+		0DCEDD6DFD22C55745186DC5 /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D126FAFE824CFA136485D2 /* Voice.swift */; };
+		18D06EFC1547F92547053672 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C181DF338FD6FF144A77C34 /* RootView.swift */; };
+		1D6F508BD0A4572E78008287 /* ApprovalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C4D4852B7D469A1D7149D49 /* ApprovalsView.swift */; };
+		1DBB9F678DEDDE6C08ADB3CA /* JobsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B02A5116037B5DCC208FD88 /* JobsView.swift */; };
+		77279ED49DBDB00D04B0DC3F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 152D65B579AE52A5C51A6339 /* Models.swift */; };
+		77A5C9338DEB50C03E78D0C7 /* CliveUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39619507D97932845784E3F8 /* CliveUITests.swift */; };
+		7C1C9858236B7856D3E4C83D /* CliveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FCA579E7E3E46307A25FDDD /* CliveApp.swift */; };
+		8B19A3FB259BBCB28A146B28 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2CC2B9D05773719E424FD3DD /* Assets.xcassets */; };
+		8BABCEFA4BB2A80C61F2F53C /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09AF3B31EF270EE314E5E45A /* MarkdownView.swift */; };
+		935E079A041C1180DF921F7C /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C76B7664BD45A047AB51B84 /* ChatView.swift */; };
+		9C391EC431E14EF3C5DB686C /* SiriAsk.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3ACA3B39B6E4BD0490BD9D /* SiriAsk.swift */; };
+		A4AB8C0DBAF1B0CD5B6E4D4B /* PushSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4C1CA507B0703AA364AD52 /* PushSupport.swift */; };
+		A7BBDD42E6CFBDBDADE54B52 /* ConfirmationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98C1628A626545121108D3D /* ConfirmationCard.swift */; };
+		B1ABDA5230ECAB4868E29570 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A8FBA6B99736EA7A73A6E9 /* AppModel.swift */; };
+		BD980EDFBD73990830661E39 /* CliveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2026CD36C05F4A9DEEA0A0D /* CliveTests.swift */; };
+		BF6D543699B770F7A638CA0A /* VoiceChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5332F6AB01C808FC4ACAFE1 /* VoiceChoice.swift */; };
+		CCD309F0860669DAB72EF379 /* MarkdownBlocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0EC059EDE99093E331CDD6B /* MarkdownBlocks.swift */; };
+		CFC53D0662673BFBE95069D0 /* AskCliveIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3921C73A9AB021A3DFAB47B /* AskCliveIntent.swift */; };
+		D51D87BACA751A0C499FA59E /* CliveClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE35F024A7F0B53773800FE0 /* CliveClient.swift */; };
+		E70C79F647165C2CD1CA74FF /* Connection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7341356208B44F77BB83F2E2 /* Connection.swift */; };
+		E7FB19C59B3A94013546E7E0 /* ConnectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C527EC3CDC1E4E5D1A67F50 /* ConnectView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A13D94397CD6FD44769E5A7E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F00E7BCE277AB0167E1B4B01 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6B59F4D7F2824D50A571DBC2;
+			remoteInfo = Clive;
+		};
+		CB66433E7641C9D776C206BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F00E7BCE277AB0167E1B4B01 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6B59F4D7F2824D50A571DBC2;
+			remoteInfo = Clive;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		07C8C12D53892D538E461054 /* CliveTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CliveTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		08D126FAFE824CFA136485D2 /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		09AF3B31EF270EE314E5E45A /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
+		0B02A5116037B5DCC208FD88 /* JobsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JobsView.swift; sourceTree = "<group>"; };
+		0C181DF338FD6FF144A77C34 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		152D65B579AE52A5C51A6339 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1FCA579E7E3E46307A25FDDD /* CliveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliveApp.swift; sourceTree = "<group>"; };
+		2CC2B9D05773719E424FD3DD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2D2524B839A13AC5075C2359 /* CliveUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CliveUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		39619507D97932845784E3F8 /* CliveUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliveUITests.swift; sourceTree = "<group>"; };
+		4C4D4852B7D469A1D7149D49 /* ApprovalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalsView.swift; sourceTree = "<group>"; };
+		5438D0FCB70CC3E2BB5A1864 /* Clive.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Clive.entitlements; sourceTree = "<group>"; };
+		63A8FBA6B99736EA7A73A6E9 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		6A24A1DA06B10BE18F1F4A2F /* Clive.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Clive.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7341356208B44F77BB83F2E2 /* Connection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Connection.swift; sourceTree = "<group>"; };
+		7DAE1B469B5657DDFEB4A91F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		8C527EC3CDC1E4E5D1A67F50 /* ConnectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectView.swift; sourceTree = "<group>"; };
+		8C76B7664BD45A047AB51B84 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		A5332F6AB01C808FC4ACAFE1 /* VoiceChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceChoice.swift; sourceTree = "<group>"; };
+		AE35F024A7F0B53773800FE0 /* CliveClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliveClient.swift; sourceTree = "<group>"; };
+		BC6CD8F53E7CC66FF76CDD1B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C2026CD36C05F4A9DEEA0A0D /* CliveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CliveTests.swift; sourceTree = "<group>"; };
+		CC3ACA3B39B6E4BD0490BD9D /* SiriAsk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriAsk.swift; sourceTree = "<group>"; };
+		DA4C1CA507B0703AA364AD52 /* PushSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushSupport.swift; sourceTree = "<group>"; };
+		E3921C73A9AB021A3DFAB47B /* AskCliveIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskCliveIntent.swift; sourceTree = "<group>"; };
+		F0EC059EDE99093E331CDD6B /* MarkdownBlocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownBlocks.swift; sourceTree = "<group>"; };
+		F98C1628A626545121108D3D /* ConfirmationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfirmationCard.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0E87FD9DA5724BDA1D9516FF /* Markdown */ = {
+			isa = PBXGroup;
+			children = (
+				F0EC059EDE99093E331CDD6B /* MarkdownBlocks.swift */,
+				09AF3B31EF270EE314E5E45A /* MarkdownView.swift */,
+			);
+			path = Markdown;
+			sourceTree = "<group>";
+		};
+		360090A82812BF3AEA729319 /* Clive */ = {
+			isa = PBXGroup;
+			children = (
+				2CC2B9D05773719E424FD3DD /* Assets.xcassets */,
+				5438D0FCB70CC3E2BB5A1864 /* Clive.entitlements */,
+				BC6CD8F53E7CC66FF76CDD1B /* Info.plist */,
+				F6BFE14D47A7884817D1829C /* API */,
+				5F43711CDBA4F310FA24A1B5 /* App */,
+				0E87FD9DA5724BDA1D9516FF /* Markdown */,
+				DDC65192514B89197747DAF1 /* Push */,
+				7D85ABC8DE1FB1C4A28754F7 /* Siri */,
+				6DC06AEFFF13AA7381CFDC21 /* Views */,
+				88DD7089244B0CEA8F65188A /* Voice */,
+			);
+			path = Clive;
+			sourceTree = "<group>";
+		};
+		5F43711CDBA4F310FA24A1B5 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				63A8FBA6B99736EA7A73A6E9 /* AppModel.swift */,
+				1FCA579E7E3E46307A25FDDD /* CliveApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		6DC06AEFFF13AA7381CFDC21 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				4C4D4852B7D469A1D7149D49 /* ApprovalsView.swift */,
+				8C76B7664BD45A047AB51B84 /* ChatView.swift */,
+				F98C1628A626545121108D3D /* ConfirmationCard.swift */,
+				8C527EC3CDC1E4E5D1A67F50 /* ConnectView.swift */,
+				0B02A5116037B5DCC208FD88 /* JobsView.swift */,
+				0C181DF338FD6FF144A77C34 /* RootView.swift */,
+				7DAE1B469B5657DDFEB4A91F /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		7137D327D4D2D4105AD54779 /* CliveTests */ = {
+			isa = PBXGroup;
+			children = (
+				C2026CD36C05F4A9DEEA0A0D /* CliveTests.swift */,
+			);
+			path = CliveTests;
+			sourceTree = "<group>";
+		};
+		7D85ABC8DE1FB1C4A28754F7 /* Siri */ = {
+			isa = PBXGroup;
+			children = (
+				E3921C73A9AB021A3DFAB47B /* AskCliveIntent.swift */,
+				CC3ACA3B39B6E4BD0490BD9D /* SiriAsk.swift */,
+			);
+			path = Siri;
+			sourceTree = "<group>";
+		};
+		88DD7089244B0CEA8F65188A /* Voice */ = {
+			isa = PBXGroup;
+			children = (
+				08D126FAFE824CFA136485D2 /* Voice.swift */,
+				A5332F6AB01C808FC4ACAFE1 /* VoiceChoice.swift */,
+			);
+			path = Voice;
+			sourceTree = "<group>";
+		};
+		943F2EFF001ED3B872BC62C6 /* CliveUITests */ = {
+			isa = PBXGroup;
+			children = (
+				39619507D97932845784E3F8 /* CliveUITests.swift */,
+			);
+			path = CliveUITests;
+			sourceTree = "<group>";
+		};
+		AF6FFD9C7BEEFD3F3D8BC2B9 = {
+			isa = PBXGroup;
+			children = (
+				360090A82812BF3AEA729319 /* Clive */,
+				7137D327D4D2D4105AD54779 /* CliveTests */,
+				943F2EFF001ED3B872BC62C6 /* CliveUITests */,
+				D5A5A94644C51AB301617303 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D5A5A94644C51AB301617303 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6A24A1DA06B10BE18F1F4A2F /* Clive.app */,
+				07C8C12D53892D538E461054 /* CliveTests.xctest */,
+				2D2524B839A13AC5075C2359 /* CliveUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		DDC65192514B89197747DAF1 /* Push */ = {
+			isa = PBXGroup;
+			children = (
+				DA4C1CA507B0703AA364AD52 /* PushSupport.swift */,
+			);
+			path = Push;
+			sourceTree = "<group>";
+		};
+		F6BFE14D47A7884817D1829C /* API */ = {
+			isa = PBXGroup;
+			children = (
+				AE35F024A7F0B53773800FE0 /* CliveClient.swift */,
+				7341356208B44F77BB83F2E2 /* Connection.swift */,
+				152D65B579AE52A5C51A6339 /* Models.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6B59F4D7F2824D50A571DBC2 /* Clive */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A6C979797F0D6BDA324EA30 /* Build configuration list for PBXNativeTarget "Clive" */;
+			buildPhases = (
+				58993E7323593D6BBC16121E /* Sources */,
+				B869140C60AA733606BC3A90 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Clive;
+			packageProductDependencies = (
+			);
+			productName = Clive;
+			productReference = 6A24A1DA06B10BE18F1F4A2F /* Clive.app */;
+			productType = "com.apple.product-type.application";
+		};
+		905A43814991464DAD3CD53D /* CliveTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 47BC156818F3013C076D9391 /* Build configuration list for PBXNativeTarget "CliveTests" */;
+			buildPhases = (
+				47403374B7C2E3DA79C3F25E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				20F1136D5DEB11628F778080 /* PBXTargetDependency */,
+			);
+			name = CliveTests;
+			packageProductDependencies = (
+			);
+			productName = CliveTests;
+			productReference = 07C8C12D53892D538E461054 /* CliveTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		CEE42BEE4C150A02ED90E990 /* CliveUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9CEDAB2BD43242A40BA2930F /* Build configuration list for PBXNativeTarget "CliveUITests" */;
+			buildPhases = (
+				EE7E2791711B97878E6AA0AD /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F7003510E6874C8AC0BBEB41 /* PBXTargetDependency */,
+			);
+			name = CliveUITests;
+			packageProductDependencies = (
+			);
+			productName = CliveUITests;
+			productReference = 2D2524B839A13AC5075C2359 /* CliveUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F00E7BCE277AB0167E1B4B01 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6B59F4D7F2824D50A571DBC2 = {
+						DevelopmentTeam = 46KWJJ63FU;
+						ProvisioningStyle = Automatic;
+					};
+					CEE42BEE4C150A02ED90E990 = {
+						TestTargetID = 6B59F4D7F2824D50A571DBC2;
+					};
+				};
+			};
+			buildConfigurationList = CAB1CACE5EE7F006F98C7039 /* Build configuration list for PBXProject "Clive" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AF6FFD9C7BEEFD3F3D8BC2B9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6B59F4D7F2824D50A571DBC2 /* Clive */,
+				905A43814991464DAD3CD53D /* CliveTests */,
+				CEE42BEE4C150A02ED90E990 /* CliveUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B869140C60AA733606BC3A90 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B19A3FB259BBCB28A146B28 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		47403374B7C2E3DA79C3F25E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD980EDFBD73990830661E39 /* CliveTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		58993E7323593D6BBC16121E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1ABDA5230ECAB4868E29570 /* AppModel.swift in Sources */,
+				1D6F508BD0A4572E78008287 /* ApprovalsView.swift in Sources */,
+				CFC53D0662673BFBE95069D0 /* AskCliveIntent.swift in Sources */,
+				935E079A041C1180DF921F7C /* ChatView.swift in Sources */,
+				7C1C9858236B7856D3E4C83D /* CliveApp.swift in Sources */,
+				D51D87BACA751A0C499FA59E /* CliveClient.swift in Sources */,
+				A7BBDD42E6CFBDBDADE54B52 /* ConfirmationCard.swift in Sources */,
+				E7FB19C59B3A94013546E7E0 /* ConnectView.swift in Sources */,
+				E70C79F647165C2CD1CA74FF /* Connection.swift in Sources */,
+				1DBB9F678DEDDE6C08ADB3CA /* JobsView.swift in Sources */,
+				CCD309F0860669DAB72EF379 /* MarkdownBlocks.swift in Sources */,
+				8BABCEFA4BB2A80C61F2F53C /* MarkdownView.swift in Sources */,
+				77279ED49DBDB00D04B0DC3F /* Models.swift in Sources */,
+				A4AB8C0DBAF1B0CD5B6E4D4B /* PushSupport.swift in Sources */,
+				18D06EFC1547F92547053672 /* RootView.swift in Sources */,
+				05FF2F969DE1C7B6F3FFCAAE /* SettingsView.swift in Sources */,
+				9C391EC431E14EF3C5DB686C /* SiriAsk.swift in Sources */,
+				0DCEDD6DFD22C55745186DC5 /* Voice.swift in Sources */,
+				BF6D543699B770F7A638CA0A /* VoiceChoice.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE7E2791711B97878E6AA0AD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77A5C9338DEB50C03E78D0C7 /* CliveUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		20F1136D5DEB11628F778080 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6B59F4D7F2824D50A571DBC2 /* Clive */;
+			targetProxy = A13D94397CD6FD44769E5A7E /* PBXContainerItemProxy */;
+		};
+		F7003510E6874C8AC0BBEB41 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6B59F4D7F2824D50A571DBC2 /* Clive */;
+			targetProxy = CB66433E7641C9D776C206BC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1DB32CFBCBBBEC32A03EBA44 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.williamcherry.CliveTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clive.app/Clive";
+			};
+			name = Release;
+		};
+		22ECA6A6BFA5B1111B37EF51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		42409703EFAA87DBE182355F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.williamcherry.CliveUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Clive;
+			};
+			name = Release;
+		};
+		71A6588E06E0AEDB6748E31D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.williamcherry.CliveUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Clive;
+			};
+			name = Debug;
+		};
+		88182A4438C0AA7F4AC41833 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.williamcherry.CliveTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Clive.app/Clive";
+			};
+			name = Debug;
+		};
+		B3A272A7C44BD68980BCD550 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Clive/Clive.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 46KWJJ63FU;
+				INFOPLIST_FILE = Clive/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.williamcherry.clive;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D0D08DB924D37ABD88DEE44B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Clive/Clive.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 46KWJJ63FU;
+				INFOPLIST_FILE = Clive/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.williamcherry.clive;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		F895AA4E4CEC5944864D6352 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		47BC156818F3013C076D9391 /* Build configuration list for PBXNativeTarget "CliveTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				88182A4438C0AA7F4AC41833 /* Debug */,
+				1DB32CFBCBBBEC32A03EBA44 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6A6C979797F0D6BDA324EA30 /* Build configuration list for PBXNativeTarget "Clive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3A272A7C44BD68980BCD550 /* Debug */,
+				D0D08DB924D37ABD88DEE44B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9CEDAB2BD43242A40BA2930F /* Build configuration list for PBXNativeTarget "CliveUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71A6588E06E0AEDB6748E31D /* Debug */,
+				42409703EFAA87DBE182355F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CAB1CACE5EE7F006F98C7039 /* Build configuration list for PBXProject "Clive" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F895AA4E4CEC5944864D6352 /* Debug */,
+				22ECA6A6BFA5B1111B37EF51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F00E7BCE277AB0167E1B4B01 /* Project object */;
+}

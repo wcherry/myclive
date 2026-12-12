@@ -1,4 +1,4 @@
-name: Jeeves
+name: Clive
 options:
   bundleIdPrefix: dev.williamcherry
   deploymentTarget:
@@ -6,14 +6,14 @@ options:
   xcodeVersion: "16"
 
 targets:
-  Jeeves:
+  Clive:
     type: application
     platform: iOS
     sources:
-      - path: Jeeves
+      - path: Clive
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.williamcherry.jeeves
+        PRODUCT_BUNDLE_IDENTIFIER: dev.williamcherry.clive
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "5.0"
@@ -23,16 +23,16 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
     entitlements:
-      path: Jeeves/Jeeves.entitlements
+      path: Clive/Clive.entitlements
       properties:
         # Push notifications. Xcode signs development builds with this and
         # switches it to production when archiving for TestFlight.
         aps-environment: development
     info:
-      path: Jeeves/Info.plist
+      path: Clive/Info.plist
       properties:
-        CFBundleName: Jeeves
-        CFBundleDisplayName: Jeeves
+        CFBundleName: Clive
+        CFBundleDisplayName: Clive
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen: {}
@@ -45,13 +45,13 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        # jeeves://connect?url=…&token=… from the QR code on the dashboard's
+        # clive://connect?url=…&token=… from the QR code on the dashboard's
         # API tokens page (scanned with the Camera app).
         CFBundleURLTypes:
-          - CFBundleURLName: dev.williamcherry.jeeves
+          - CFBundleURLName: dev.williamcherry.clive
             CFBundleURLSchemes:
-              - jeeves
-        # Jeeves runs on the home server over plain HTTP: on the LAN, or on
+              - clive
+        # Clive runs on the home server over plain HTTP: on the LAN, or on
         # the tailnet (which Tailscale encrypts). Public sites stay HTTPS-only.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
@@ -59,18 +59,18 @@ targets:
             ts.net:
               NSIncludesSubdomains: true
               NSExceptionAllowsInsecureHTTPLoads: true
-        NSLocalNetworkUsageDescription: Jeeves connects to your Jeeves server on your home network.
+        NSLocalNetworkUsageDescription: Clive connects to your Clive server on your home network.
         # The Ask tab's microphone.
-        NSMicrophoneUsageDescription: Jeeves listens when you tap the microphone, so you can ask out loud.
-        NSSpeechRecognitionUsageDescription: Jeeves turns what you say into a question for your Jeeves server.
+        NSMicrophoneUsageDescription: Clive listens when you tap the microphone, so you can ask out loud.
+        NSSpeechRecognitionUsageDescription: Clive turns what you say into a question for your Clive server.
 
-  JeevesTests:
+  CliveTests:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - path: JeevesTests
+      - path: CliveTests
     dependencies:
-      - target: Jeeves
+      - target: Clive
     settings:
       base:
         SWIFT_VERSION: "5.0"
@@ -78,27 +78,27 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
 
   # End-to-end flows against a running server; skipped unless
-  # TEST_RUNNER_JEEVES_E2E_URL and TEST_RUNNER_JEEVES_E2E_TOKEN are set (see README).
-  JeevesUITests:
+  # TEST_RUNNER_E2E_URL and TEST_RUNNER_E2E_TOKEN are set (see README).
+  CliveUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
-      - path: JeevesUITests
+      - path: CliveUITests
     dependencies:
-      - target: Jeeves
+      - target: Clive
     settings:
       base:
         SWIFT_VERSION: "5.0"
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
         GENERATE_INFOPLIST_FILE: YES
-        TEST_TARGET_NAME: Jeeves
+        TEST_TARGET_NAME: Clive
 
 schemes:
-  Jeeves:
+  Clive:
     build:
       targets:
-        Jeeves: all
+        Clive: all
     test:
       targets:
-        - JeevesTests
-        - JeevesUITests
+        - CliveTests
+        - CliveUITests

@@ -1,0 +1,193 @@
+# Copy to clive.toml and adjust. Every key is optional; omitted keys use the
+# defaults shown here. Secrets are never stored in this file: the API key is
+# read from the environment variable named by llm.api_key_env.
+
+[llm]
+api_key_env = "ANTHROPIC_API_KEY"
+base_url = "https://api.anthropic.com"
+max_retries = 3
+timeout_secs = 600
+
+# Model roles. Effort: low | medium | high | xhigh | max.
+# fallbacks = true opts into server-side refusal fallbacks (Opus/Sonnet only).
+[llm.roles.triage]
+model = "claude-haiku-5-5"
+effort = "low"
+max_tokens = 4096
+fallbacks = false
+
+[llm.roles.assistant]
+model = "claude-sonnet-5-5"
+effort = "medium"
+max_tokens = 16000
+fallbacks = true
+
+[llm.roles.research]
+model = "claude-opus-5-5"
+effort = "high"
+max_tokens = 16000
+fallbacks = true
+
+[store]
+path = "data/clive.db"
+
+# What happens for each class of tool call: allow | confirm | deny.
+[policy]
+read = "allow"
+reversible_write = "allow"
+sensitive = "confirm"        # locks, garage doors, alarm panels
+destructive = "confirm"      # deleting things Clive did not create
+external_facing = "confirm"  # anything other people can see
+
+[tools]
+web_search = true
+web_fetch = true
+web_max_uses = 5
+
+# Approximate home location for "near me" searches: the household default.
+# Each user can set their own on the Settings page.
+# [tools.location]
+# city = "Austin"
+# region = "Texas"
+# country = "US"
+# timezone = "America/Chicago"
+
+[agent]
+max_iterations = 20
+max_pause_resumes = 5
+# system_prompt_extra = "Prefer metric units."
+
+# Used to estimate cost (US$, list price) for `clive history` and `clive usage`.
+# Built-in prices cover the default models; an entry here replaces the built-in
+# one for that model. Per million tokens; cache_write is the 5-minute rate.
+[pricing]
+web_search_per_1k = 10.0
+# [pricing.models.claude-sonnet-5-5]
+# input = 2.0
+# output = 10.0
+# cache_read = 0.10
+# cache_write = 2.50
+
+# How chat messages are handled (Matrix today).
+[chat]
+router_role = "triage"         # classifies each message: answer now, or background research
+interactive_role = "assistant"
+research_role = "research"     # research jobs get read-only tools (no acting on web content)
+history_turns = 10             # earlier exchanges replayed as context...
+history_hours = 12             # ...if they are this recent
+confirm_timeout_secs = 600     # unanswered confirmations are declined
+
+# Dashboard and HTTP API (`clive serve`). The password comes from the
+# environment (.env); the API takes it as a bearer token.
+[web]
+listen = "0.0.0.0:8080"          # LAN + Tailscale; "127.0.0.1:8080" for this machine only
+password_env = "WEB_PASSWORD"   # the admin account's password
+session_days = 30
+api_wait_secs = 60               # POST /api/ask waits this long for an answer
+
+# Scheduled jobs (`clive serve`). Create them by asking ("every weekday at
+# 7, summarise the printer and the weather"); manage them on the dashboard.
+# Times are local: set TZ in .env when running in Docker.
+[scheduler]
+enabled = true
+min_interval_minutes = 60        # cost guard: no schedule runs more often
+max_schedules = 20
+late_grace_minutes = 15          # later than this (Clive was down) = missed
+max_retries = 3                  # failed runs retry after 2, 10, 30 minutes
+history_runs = 2                 # earlier runs of a schedule given as context
+watch_min_interval_minutes = 1440  # watchers (news checks) run at most daily
+
+# Home rules: alerts and reactions when Home Assistant changes ("tell me when
+# the printer finishes"). Need Home Assistant.
+[rules]
+enabled = true
+max_rules = 30                   # per person
+default_cooldown_minutes = 15    # quiet time after a rule fires (minimum 1)
+max_agent_runs_per_day = 20      # per person; rules that only notify are free
+
+# Home Assistant. Enabled when both environment variables are set (.env).
+[home_assistant]
+url_env = "HA_URL"
+token_env = "HA_TOKEN"
+# Entities that always need your confirmation, on top of locks, alarms,
+# sirens, valves and garage/gate/door covers. `*` matches anything.
+confirm_entities = []            # e.g. ["button.*dishwasher*", "switch.space_heater"]
+index_refresh_secs = 300
+
+# Neutrino calendar, tasks and reminders. Each user enters their URL and token
+# on the Settings page; the token's scopes decide what Clive sees. The two
+# variables below are only read by `clive users import-env` (older setups).
+[neutrino]
+url_env = "NEUTRINO_URL"
+token_env = "NEUTRINO_TOKEN"
+max_batch = 60                   # most tasks one call may create (plans)
+
+# Push notifications to the iPhone app (ios/). On when the three
+# environment variables are set (.env): the APNs key file, its id, team id.
+[push]
+bundle_id = "dev.williamcherry.clive"
+key_file_env = "APNS_KEY_FILE"
+key_id_env = "APNS_KEY_ID"
+team_id_env = "APNS_TEAM_ID"
+include_text = true              # false: no answer text in notifications (they pass through Apple)
+interactive_after_secs = 30      # notify quick questions only if they took longer than this
+
+# Email questions ("any deliveries today?") over read-only IMAP. Each user
+# adds their accounts on the Settings page. Mail is read
+# by a separate model with no tools (reader_role); the assistant only sees
+# its short answer, so instructions hidden in an email can't act.
+# Check the logins without any model calls: `clive email-check`.
+# [[email.accounts]] below are only read by `clive users import-env`.
+[email]
+reader_role = "triage"           # a small model: it reads a lot of text
+max_messages = 40                # newest messages read per question, all accounts
+max_days = 31                    # furthest back a question may look
+body_chars = 3000                # characters of each body given to the reader
+
+# Gmail: turn on 2-Step Verification, then create an app password at
+# https://myaccount.google.com/apppasswords. "[Gmail]/All Mail" also finds
+# archived mail (INBOX only sees what's still in the inbox).
+# [[email.accounts]]
+# name = "gmail"
+# host = "imap.gmail.com"
+# username = "you@gmail.com"
+# password_env = "EMAIL_GMAIL_PASSWORD"
+# mailboxes = ["INBOX"]
+
+# Any other IMAP server (port 993, TLS; security = "starttls" for port 143).
+# [[email.accounts]]
+# name = "work"
+# host = "imap.example.com"
+# username = "you@example.com"
+# password_env = "EMAIL_WORK_PASSWORD"
+
+# Users add their own accounts on their Settings page (Gmail, Outlook, Yahoo,
+# Proton, other IMAP). Proton and Outlook need these two, set by the admin;
+# without them those choices tell users to contact the admin.
+
+# Proton Mail Bridge (the protonmail-bridge service in compose.yaml). After
+# Bridge is running, `clive proton-cert` saves its certificate here; Clive
+# accepts only that certificate from it.
+# [email.proton]
+# host = "protonmail-bridge"
+# port = 143
+# security = "starttls"
+# certificate = "data/proton-bridge.pem"
+
+# Outlook.com / Hotmail: Microsoft only allows sign-in (OAuth) for IMAP now.
+# Register an app once (README → Email → Outlook) and put its client id here.
+# [email.outlook]
+# client_id = "00000000-0000-0000-0000-000000000000"
+# tenant = "consumers"   # "common" to allow work/school accounts too
+
+# Optional Matrix channel (needs a build with `--features matrix`). Start a message with "research:" to skip
+# the router and start a background job directly.
+# [matrix]
+# homeserver_url = "https://matrix.example.org"
+# user_id = "@clive:example.org"          # the bot account
+# allowed_users = ["@you:example.org"]     # everyone else is ignored
+# password_env = "MATRIX_PASSWORD"  # first login only
+# store_passphrase_env = "MATRIX_STORE_PASSPHRASE"
+# state_dir = "data/matrix"                # session + encryption keys: back this up
+# device_name = "Clive"
+# account = "you"                          # the Clive user the room acts for (default: the only user)

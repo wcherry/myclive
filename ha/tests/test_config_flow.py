@@ -1,10 +1,10 @@
-"""The setup form checks the URL and token against Jeeves."""
+"""The setup form checks the URL and token against Clive."""
 
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
-from custom_components.jeeves.const import DOMAIN
+from custom_components.clive.const import DOMAIN
 
 from .conftest import TOKEN, URL
 
@@ -48,6 +48,6 @@ async def test_errors(hass: HomeAssistant, base, aioclient_mock) -> None:
     assert result["errors"] == {"base": "cannot_connect"}
 
     result = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {"url": "jeeves.lan:8080", "token": TOKEN}
+        flow["flow_id"], {"url": "clive.lan:8080", "token": TOKEN}
     )
     assert result["errors"] == {"url": "invalid_url"}

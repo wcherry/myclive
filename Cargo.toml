@@ -9,9 +9,9 @@ rust-version = "1.85"
 publish = false
 
 [workspace.dependencies]
-jeeves-core = { path = "crates/jeeves-core" }
-jeeves-llm = { path = "crates/jeeves-llm" }
-jeeves-tools = { path = "crates/jeeves-tools" }
+clive-core = { path = "crates/clive-core" }
+clive-llm = { path = "crates/clive-llm" }
+clive-tools = { path = "crates/clive-tools" }
 
 anyhow = "1"
 async-trait = "0.1"
@@ -35,12 +35,12 @@ matrix-sdk = { version = "0.18", default-features = false, features = [
     "sqlite",
     "markdown",
 ] }
-jeeves-matrix = { path = "crates/jeeves-matrix" }
-jeeves-web = { path = "crates/jeeves-web" }
-jeeves-ha = { path = "crates/jeeves-ha" }
-jeeves-neutrino = { path = "crates/jeeves-neutrino" }
-jeeves-push = { path = "crates/jeeves-push" }
-jeeves-email = { path = "crates/jeeves-email" }
+clive-matrix = { path = "crates/clive-matrix" }
+clive-web = { path = "crates/clive-web" }
+clive-ha = { path = "crates/clive-ha" }
+clive-neutrino = { path = "crates/clive-neutrino" }
+clive-push = { path = "crates/clive-push" }
+clive-email = { path = "crates/clive-email" }
 uuid = { version = "1", features = ["v7"] }
 
 # Password hashing is slow by design; unoptimised it makes tests crawl.

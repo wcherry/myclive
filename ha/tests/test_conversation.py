@@ -1,4 +1,4 @@
-"""Assist hands sentences to Jeeves and relays yes/no confirmations."""
+"""Assist hands sentences to Clive and relays yes/no confirmations."""
 
 import pytest
 
@@ -6,11 +6,11 @@ from homeassistant.components import conversation
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
-from custom_components.jeeves.conversation import yes_or_no
+from custom_components.clive.conversation import yes_or_no
 
 from .conftest import URL
 
-AGENT = "conversation.jeeves"
+AGENT = "conversation.clive"
 
 
 async def converse(hass: HomeAssistant, text: str, conversation_id: str | None = None):
@@ -97,7 +97,7 @@ async def test_decline_and_expired(hass: HomeAssistant, entry, aioclient_mock) -
     assert aioclient_mock.mock_calls[-1][2] == {"allow": False}
 
 
-async def test_jeeves_unreachable(hass: HomeAssistant, entry, aioclient_mock) -> None:
+async def test_clive_unreachable(hass: HomeAssistant, entry, aioclient_mock) -> None:
     aioclient_mock.post(f"{URL}/api/ask", exc=TimeoutError)
     result = await converse(hass, "What's on today?")
-    assert speech(result).startswith("Sorry, I couldn't reach Jeeves.")
+    assert speech(result).startswith("Sorry, I couldn't reach Clive.")
