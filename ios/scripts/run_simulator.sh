@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build, install, and launch Jeeves on an iOS Simulator or a real device.
+# Build, install, and launch Clive on an iOS Simulator or a real device.
 #
 #   scripts/run_simulator.sh                        # iPhone 17 Pro, latest OS, Debug
 #   scripts/run_simulator.sh --device "iPad Pro 13-inch (M4)"
@@ -45,8 +45,8 @@
 set -euo pipefail
 
 readonly PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-readonly SCHEME="Jeeves"
-readonly PROJECT="Jeeves.xcodeproj"
+readonly SCHEME="Clive"
+readonly PROJECT="Clive.xcodeproj"
 readonly BUILD_DIR="$PROJECT_ROOT/build"
 
 TARGET="simulator"          # or "device"
@@ -173,7 +173,7 @@ dev_field() {
 # interface for scripts. plutil reads it without pulling in jq or python.
 list_devices() {
   local json udid name platform reality visibility paired osver devmode i=0
-  json="$(mktemp -t jeeves-devices)"
+  json="$(mktemp -t clive-devices)"
   # A device is queried over the network as well as USB, so this can take a
   # moment; the timeout keeps a sleeping iPhone from hanging the script.
   xcrun devicectl list devices --timeout 15 --quiet --json-output "$json" >/dev/null 2>&1 \

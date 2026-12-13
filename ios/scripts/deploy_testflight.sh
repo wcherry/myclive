@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Build, sign, and upload Jeeves to TestFlight.
+# Build, sign, and upload Clive to TestFlight.
 #
 # The app needs a record in App Store Connect first (My Apps > + > New App,
-# bundle id dev.williamcherry.jeeves). The archive is signed for production
+# bundle id dev.williamcherry.clive). The archive is signed for production
 # push (aps-environment), so the app registers with the server as `production`.
 #
 #   scripts/deploy_testflight.sh              # bump build number by 1
@@ -32,8 +32,8 @@
 set -euo pipefail
 
 readonly PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-readonly SCHEME="Jeeves"
-readonly PROJECT="Jeeves.xcodeproj"
+readonly SCHEME="Clive"
+readonly PROJECT="Clive.xcodeproj"
 readonly TEAM_ID="46KWJJ63FU"
 readonly BUILD_DIR="$PROJECT_ROOT/build"
 readonly ARCHIVE_PATH="$BUILD_DIR/$SCHEME.xcarchive"

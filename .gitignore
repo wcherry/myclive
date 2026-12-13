@@ -1,7 +1,7 @@
 /target
 /data
 # Local config (secrets come from the environment, but keep local tweaks out of git)
-/jeeves.toml
+/clive.toml
 .env
 .DS_Store
 __pycache__/

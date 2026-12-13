@@ -1,5 +1,5 @@
 // Draws the app icon: a white "J" on a navy gradient, 1024×1024, opaque.
-//   swift scripts/make_icon.swift Jeeves/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+//   swift scripts/make_icon.swift Clive/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 import AppKit
 
 let size = 1024

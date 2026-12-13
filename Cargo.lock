@@ -661,6 +661,204 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
 
 [[package]]
+name = "clive"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "chrono",
+ "clap",
+ "clive-core",
+ "clive-email",
+ "clive-ha",
+ "clive-llm",
+ "clive-matrix",
+ "clive-neutrino",
+ "clive-push",
+ "clive-tools",
+ "clive-web",
+ "dotenvy",
+ "serde_json",
+ "tokio",
+ "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "clive-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "argon2",
+ "async-trait",
+ "base64 0.22.1",
+ "chrono",
+ "clive-llm",
+ "croner",
+ "getrandom 0.4.4",
+ "ring",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "tokio",
+ "toml 0.8.23",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "clive-email"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-imap",
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "clive-core",
+ "clive-llm",
+ "futures-util",
+ "mail-parser",
+ "rcgen",
+ "reqwest 0.12.28",
+ "ring",
+ "rustls",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "webpki-roots 1.0.12",
+]
+
+[[package]]
+name = "clive-ha"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "chrono",
+ "clive-core",
+ "dotenvy",
+ "futures-util",
+ "reqwest 0.12.28",
+ "rustls",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "tracing",
+ "webpki-roots 1.0.12",
+]
+
+[[package]]
+name = "clive-llm"
+version = "0.1.0"
+dependencies = [
+ "async-trait",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "clive-matrix"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "clive-core",
+ "matrix-sdk",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "clive-neutrino"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "clive-core",
+ "crypto_box",
+ "crypto_secretstream",
+ "dotenvy",
+ "iana-time-zone",
+ "rand_core 0.6.4",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "clive-push"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "clive-core",
+ "reqwest 0.12.28",
+ "ring",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "clive-tools"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "chrono",
+ "clive-core",
+ "serde",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
+name = "clive-web"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "base64 0.22.1",
+ "chrono",
+ "clive-core",
+ "clive-email",
+ "clive-llm",
+ "clive-neutrino",
+ "getrandom 0.4.4",
+ "maud",
+ "pulldown-cmark",
+ "qrcode",
+ "serde",
+ "serde_json",
+ "sha2 0.11.0",
+ "tokio",
+ "tower",
+ "tracing",
+ "url",
+]
+
+[[package]]
 name = "cmake"
 version = "0.1.58"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1916,204 +2114,6 @@ name = "itoa"
 version = "1.0.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
-
-[[package]]
-name = "jeeves"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "chrono",
- "clap",
- "dotenvy",
- "jeeves-core",
- "jeeves-email",
- "jeeves-ha",
- "jeeves-llm",
- "jeeves-matrix",
- "jeeves-neutrino",
- "jeeves-push",
- "jeeves-tools",
- "jeeves-web",
- "serde_json",
- "tokio",
- "toml 0.8.23",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "jeeves-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "argon2",
- "async-trait",
- "base64 0.22.1",
- "chrono",
- "croner",
- "getrandom 0.4.4",
- "jeeves-llm",
- "ring",
- "rusqlite",
- "serde",
- "serde_json",
- "tokio",
- "toml 0.8.23",
- "tracing",
- "uuid",
-]
-
-[[package]]
-name = "jeeves-email"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-imap",
- "async-trait",
- "axum",
- "base64 0.22.1",
- "chrono",
- "futures-util",
- "jeeves-core",
- "jeeves-llm",
- "mail-parser",
- "rcgen",
- "reqwest 0.12.28",
- "ring",
- "rustls",
- "serde",
- "serde_json",
- "tokio",
- "tokio-rustls",
- "tracing",
- "webpki-roots 1.0.12",
-]
-
-[[package]]
-name = "jeeves-ha"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "axum",
- "chrono",
- "dotenvy",
- "futures-util",
- "jeeves-core",
- "reqwest 0.12.28",
- "rustls",
- "serde",
- "serde_json",
- "tokio",
- "tokio-tungstenite",
- "tracing",
- "webpki-roots 1.0.12",
-]
-
-[[package]]
-name = "jeeves-llm"
-version = "0.1.0"
-dependencies = [
- "async-trait",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "jeeves-matrix"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "jeeves-core",
- "matrix-sdk",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "jeeves-neutrino"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "axum",
- "base64 0.22.1",
- "chrono",
- "crypto_box",
- "crypto_secretstream",
- "dotenvy",
- "iana-time-zone",
- "jeeves-core",
- "rand_core 0.6.4",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "jeeves-push"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "axum",
- "base64 0.22.1",
- "chrono",
- "jeeves-core",
- "reqwest 0.12.28",
- "ring",
- "serde_json",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "jeeves-tools"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "chrono",
- "jeeves-core",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "jeeves-web"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "axum",
- "base64 0.22.1",
- "chrono",
- "getrandom 0.4.4",
- "jeeves-core",
- "jeeves-email",
- "jeeves-llm",
- "jeeves-neutrino",
- "maud",
- "pulldown-cmark",
- "qrcode",
- "serde",
- "serde_json",
- "sha2 0.11.0",
- "tokio",
- "tower",
- "tracing",
- "url",
-]
 
 [[package]]
 name = "jiff"

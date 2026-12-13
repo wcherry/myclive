@@ -56,7 +56,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/myjeves
+          images: ghcr.io/${{ github.repository_owner }}/myclive
           tags: |
             type=ref,event=branch
             type=sha
@@ -85,7 +85,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           owner: ${{ github.repository_owner }}
-          package: myjeves
+          package: myclive
           keep-n-tagged: 5
           delete-untagged: true
           delete-ghost-images: true

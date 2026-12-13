@@ -1,14 +1,14 @@
-# Jeeves on the home server, with local speech for Home Assistant Assist.
-#   cp .env.example .env               # ANTHROPIC_API_KEY, JEEVES_WEB_PASSWORD, ...
-#   cp jeeves.example.toml jeeves.toml  # required: it is mounted into the container
+# Clive on the home server, with local speech for Home Assistant Assist.
+#   cp .env.example .env               # ANTHROPIC_API_KEY, WEB_PASSWORD, ...
+#   cp clive.example.toml clive.toml  # required: it is mounted into the container
 #   docker compose pull && docker compose up -d
 # The image is built by GitHub Actions on every push to main. To run a local
-# build instead: docker build -t ghcr.io/wcherry/myjeves:latest .
+# build instead: docker build -t ghcr.io/wcherry/myclive:latest .
 # Dashboard: http://<server>:8080 on the LAN, or the server's Tailscale name.
 services:
-  jeeves:
-    image: ghcr.io/wcherry/myjeves:latest
-    container_name: jeeves
+  clive:
+    image: ghcr.io/wcherry/myclive:latest
+    container_name: clive
     restart: unless-stopped
     env_file: .env
     environment:
@@ -19,8 +19,8 @@ services:
       # All host interfaces: LAN and Tailscale. The dashboard needs the password.
       - "8080:8080"
     volumes:
-      - ./jeeves.toml:/app/jeeves.toml:ro
-      - jeeves-data:/app/data
+      - ./clive.toml:/app/clive.toml:ro
+      - clive-data:/app/data
       # APNs key for iPhone push notifications (optional; see README).
       - ./apns:/app/apns:ro
 
@@ -50,13 +50,13 @@ services:
 
   # Proton Mail Bridge, only for Proton email accounts (needs a paid Proton
   # plan). Off unless started with the "proton" profile. It holds mailboxes
-  # decrypted, so it publishes no ports: only Jeeves reaches it, on this
+  # decrypted, so it publishes no ports: only Clive reaches it, on this
   # compose network. shenxn/protonmail-bridge is a community image that wraps
   # Proton's own Bridge; read it before trusting it with your mail, or build
   # Proton's Bridge yourself. Setup (README → Email → Proton):
   #   docker compose run --rm protonmail-bridge init   # then: login, info, exit
   #   docker compose --profile proton up -d
-  #   docker compose exec jeeves jeeves proton-cert
+  #   docker compose exec clive clive proton-cert
   protonmail-bridge:
     image: shenxn/protonmail-bridge
     container_name: protonmail-bridge
@@ -67,6 +67,6 @@ services:
 
 volumes:
   protonmail-data:
-  jeeves-data:
+  clive-data:
   whisper-data:
   piper-data:

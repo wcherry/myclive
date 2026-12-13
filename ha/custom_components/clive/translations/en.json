@@ -1,0 +1,27 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Clive",
+        "description": "Create an API token on the Clive dashboard (API tokens) and paste it here.",
+        "data": {
+          "url": "Clive URL",
+          "token": "API token"
+        },
+        "data_description": {
+          "url": "The Clive server as Home Assistant reaches it, e.g. http://10.0.0.48:8080",
+          "token": "Starts with clv_"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Couldn't reach Clive at that URL.",
+      "invalid_auth": "Clive refused the token. Is it revoked?",
+      "invalid_url": "Start the URL with http:// or https://",
+      "invalid_token": "API tokens start with clv_ (the dashboard password won't do)."
+    },
+    "abort": {
+      "already_configured": "This Clive server is already set up."
+    }
+  }
+}
