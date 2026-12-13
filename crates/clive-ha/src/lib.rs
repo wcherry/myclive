@@ -603,9 +603,7 @@ impl Tool for SaveAutomation {
             .0
             .classify_actions(input.get("actions").unwrap_or(&Value::Null));
         match input_str(input, "id") {
-            Some(id) if !id.starts_with(CLIVE_PREFIX) => {
-                max_class(actions, ToolClass::Destructive)
-            }
+            Some(id) if !id.starts_with(CLIVE_PREFIX) => max_class(actions, ToolClass::Destructive),
             _ => actions,
         }
     }

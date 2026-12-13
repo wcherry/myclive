@@ -107,21 +107,13 @@ enum UsersCommand {
         #[arg(long)]
         ha: bool,
         /// How the dashboard is reached, for the link
-        #[arg(
-            long,
-            env = "PUBLIC_URL",
-            default_value = "http://127.0.0.1:8080"
-        )]
+        #[arg(long, env = "PUBLIC_URL", default_value = "http://127.0.0.1:8080")]
         base_url: String,
     },
     /// Print a one-time link to set a new password (also for accounts that never had one)
     Reset {
         username: String,
-        #[arg(
-            long,
-            env = "PUBLIC_URL",
-            default_value = "http://127.0.0.1:8080"
-        )]
+        #[arg(long, env = "PUBLIC_URL", default_value = "http://127.0.0.1:8080")]
         base_url: String,
     },
     Rename {
@@ -654,8 +646,7 @@ async fn matrix_channel(config: &Arc<Config>, dispatcher: Dispatcher) -> Result<
     let store = open_store(config)?;
     let account = users::pick_user(&store, matrix_config.account.as_deref())
         .context("the Clive account for Matrix ([matrix] account)")?;
-    let chat =
-        clive_core::ChatService::new(account.id, dispatcher, config.clone(), channel.sink());
+    let chat = clive_core::ChatService::new(account.id, dispatcher, config.clone(), channel.sink());
     eprintln!("clive: serving Matrix as {}", matrix_config.user_id);
     channel.run(chat).await
 }
