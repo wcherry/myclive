@@ -161,7 +161,7 @@ One chat or voice request goes through the router and then the agent loop with t
 | 4 ✅ | Scheduler (durable, resumable jobs) + research polish | — |
 | 5 ✅ | Neutrino calendar and tasks over CalDAV, reminders, plan jobs (Hold'em plan) | neutrino#361 phases 1–2 |
 | 6 ✅ | Voice: Siri Shortcut (`/api/ask`) + HA Assist fallthrough | Tailscale |
-| 7 (app ✅) | Mobile app: push, confirmations on the go ✅; then watchers (Gladwell) and coach check-ins, which depend on push | — |
+| 7 ✅ | Mobile app: push, confirmations on the go ✅; watchers (Gladwell) ✅ and coach check-ins ✅ | — |
 | 8 ✅ | MCP server ✅, Neutrino Drive (reports into a folder, reading it back) ✅ | neutrino#361 phase 3 |
 | Later | Mac agent (local model, macOS apps), email ✅ (read-only questions), event-driven HA rules ✅, Matrix as an optional channel | — |
 
@@ -298,5 +298,5 @@ One chat or voice request goes through the router and then the agent loop with t
 2. ~~**Phase-4 interim.**~~ Moot: #361 landed (PR #362), and Clive uses its personal access tokens over REST.
 3. ~~**Home location**~~ Decided: per user on Settings, `[tools.location]` as the household default.
 4. ~~**Quiet hours.**~~ Decided: per user on Settings; notifications then arrive silently.
-5. **Monthly API budget** cap. Jobs pause and ask when it's reached.
+5. **Monthly API budget** cap. Jobs pause and ask when it's reached. Deferred until after go-live: [#4](https://github.com/wcherry/myclive/issues/4).
 6. ~~**Dashboard access.**~~ Decided: LAN + Tailscale; per-user accounts and one admin (see Accounts).

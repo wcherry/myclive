@@ -172,6 +172,8 @@ Pick your team under Signing & Capabilities if it isn't yours (`DEVELOPMENT_TEAM
    ```
 3. `docker compose up -d`; the log says `push notifications on`. The app registers itself when you allow notifications.
 
+The full walkthrough, including running on a Mac and what to check when notifications don't arrive, is in [docs/iphone-notifications.md](docs/iphone-notifications.md).
+
 Builds run from Xcode use Apple's sandbox push servers and TestFlight/App Store builds the production ones; the app tells the server which. Notification text passes through Apple's servers: set `push.include_text = false` to send only "Done: <your question>" and "Allow <tool>?". Revoking the app's API token stops its notifications.
 
 Tests: `cd ios && xcodebuild test -project Clive.xcodeproj -scheme Clive -destination 'platform=iOS Simulator,name=iPhone 15 Pro'`. `CliveUITests` drives the whole app (connect, ask, approve, a background report) against a running server when `TEST_RUNNER_E2E_URL` and `TEST_RUNNER_E2E_TOKEN` are set (and `TEST_RUNNER_E2E_SHOTS` to save screenshots). Point that server's `llm.base_url` at a scripted fake of the Messages API, not at Claude: the test sends fixed prompts ("Hello there", "Please schedule a morning digest" with `policy.reversible_write = "confirm"`, "Research a 3 day Malta trip").
