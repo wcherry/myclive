@@ -40,7 +40,7 @@ cp clive.example.toml clive.toml    # required: mounted into the container
 docker compose pull && docker compose up -d
 ```
 
-Update later with the same `docker compose pull && docker compose up -d`. The first start of Whisper and Piper downloads their models.
+Update later with the same `docker compose pull && docker compose up -d`. Before relying on it day to day, work through the [go-live checklist](docs/go-live.md): secrets, a spending limit, HTTPS, accounts, a test notification and backups. The first start of Whisper and Piper downloads their models.
 
 Open `http://<server>:8080` on the LAN, or `http://<server's Tailscale name>:8080` from anywhere on your tailnet (Tailscale encrypts that traffic). On the LAN the password travels over plain HTTP; for HTTPS on the tailnet add `tailscale serve --bg http://127.0.0.1:8080`. Data (the SQLite database) lives in the `clive-data` volume.
 
