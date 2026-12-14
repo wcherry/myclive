@@ -1,10 +1,26 @@
 import Observation
 import SwiftUI
 
-/// The "Ask" conversation (stored on the server as `api:ios`).
+/// Which chat the Ask tab shows, kept on this iPhone. The first is `ios`
+/// (`api:ios` on the server); New chat starts `ios:<id>`, and the dashboard
+/// lists each one under its first question.
+enum ChatThread {
+    private static let key = "chatConversation"
+
+    static var current: String {
+        get { UserDefaults.standard.string(forKey: key) ?? CliveClient.conversation }
+        set { UserDefaults.standard.set(newValue, forKey: key) }
+    }
+
+    static func fresh() -> String { "\(CliveClient.conversation):\(UUID().uuidString.lowercased())" }
+}
+
+/// The Ask tab's chat.
 @MainActor
 @Observable
 final class ChatModel {
+    /// The conversation questions go to and history comes from.
+    private(set) var conversation = ChatThread.current
     /// Oldest first.
     private(set) var jobs: [Job] = []
     /// A question sent but not yet recorded as a job.
@@ -19,7 +35,11 @@ final class ChatModel {
 
     func load(_ client: CliveClient) async {
         do {
-            jobs = try await client.jobs(limit: 30, conversation: CliveClient.conversation, full: true).reversed()
+            let asked = conversation
+            let found = try await client.jobs(limit: 30, conversation: asked, full: true)
+            // A New chat while this was loading: keep the empty chat.
+            guard asked == conversation else { return }
+            jobs = found.reversed()
             error = nil
             loaded = true
             pollIfNeeded(client)
@@ -34,7 +54,7 @@ final class ChatModel {
         sending = prompt
         error = nil
         do {
-            let reply = try await client.ask(prompt, voice: aloud)
+            let reply = try await client.ask(prompt, conversation: conversation, voice: aloud)
             sending = nil
             if aloud {
                 speak?(Voice.spoken(reply))
@@ -77,6 +97,21 @@ final class ChatModel {
     func stop() {
         polling?.cancel()
         polling = nil
+    }
+
+    /// Nothing to start afresh from: no questions yet, or one on its way.
+    var canStartNew: Bool { !jobs.isEmpty && sending == nil }
+
+    /// Starts an empty chat. The old one stays on the server: in Jobs and on
+    /// the dashboard, where its answers and research keep arriving.
+    func startNew() {
+        stop()
+        speakWhenDone = nil
+        conversation = ChatThread.fresh()
+        ChatThread.current = conversation
+        jobs = []
+        error = nil
+        loaded = true
     }
 }
 
@@ -139,6 +174,22 @@ struct ChatView: View {
             .navigationDestination(for: String.self) { JobDetailView(jobID: $0) }
             .navigationTitle("Clive")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        voice.cancel()
+                        voice.stopSpeaking()
+                        draft = ""
+                        composerID = UUID()
+                        chat.startNew()
+                    } label: {
+                        Image(systemName: "square.and.pencil")
+                    }
+                    .disabled(!chat.canStartNew)
+                    .accessibilityLabel("New chat")
+                    .accessibilityIdentifier("newChat")
+                }
+            }
             .refreshable { if let client = model.client { await chat.load(client) } }
             .task {
                 let voice = voice
