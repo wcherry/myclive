@@ -270,3 +270,35 @@ final class VoiceChoiceTests: XCTestCase {
         XCTAssertNotNil(VoiceChoice.utterance("hi").voice, "falls back to the default")
     }
 }
+
+@MainActor
+final class ChatThreadTests: XCTestCase {
+    private let key = "chatConversation"
+    private var saved: String?
+
+    override func setUp() async throws {
+        saved = UserDefaults.standard.string(forKey: key)
+        UserDefaults.standard.removeObject(forKey: key)
+    }
+
+    override func tearDown() async throws {
+        UserDefaults.standard.set(saved, forKey: key)
+    }
+
+    func testTheFirstChatIsTheOriginalOne() {
+        XCTAssertEqual(ChatThread.current, "ios")
+    }
+
+    func testNewChatsAreSeparateAndRemembered() {
+        let a = ChatThread.fresh(), b = ChatThread.fresh()
+        XCTAssertTrue(a.hasPrefix("ios:"), a)
+        XCTAssertNotEqual(a, b)
+        let chat = ChatModel()
+        XCTAssertFalse(chat.canStartNew, "nothing asked yet")
+        chat.startNew()
+        XCTAssertTrue(chat.conversation.hasPrefix("ios:"))
+        XCTAssertEqual(ChatThread.current, chat.conversation, "kept for the next launch")
+        XCTAssertTrue(chat.jobs.isEmpty)
+        XCTAssertEqual(ChatModel().conversation, chat.conversation)
+    }
+}

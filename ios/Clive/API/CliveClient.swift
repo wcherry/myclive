@@ -25,13 +25,15 @@ struct CliveClient {
     let connection: Connection
     var session: URLSession = .shared
 
-    /// The name `/api/ask` stores this app's history under (`api:ios`).
+    /// The name `/api/ask` stores this app's first chat under (`api:ios`).
+    /// Chats started with New chat are `ios:<id>` (see `ChatThread`).
     static let conversation = "ios"
 
+    /// `conversation`: the chat this question belongs to.
     /// `voice`: the answer will be read out, so ask for short plain speech.
-    func ask(_ prompt: String, voice: Bool = false) async throws -> StepReply {
+    func ask(_ prompt: String, conversation: String = Self.conversation, voice: Bool = false) async throws -> StepReply {
         // The server waits up to `web.api_wait_secs` (60 s) for the answer.
-        var body: [String: Any] = ["prompt": prompt, "conversation": Self.conversation]
+        var body: [String: Any] = ["prompt": prompt, "conversation": conversation]
         if voice { body["voice"] = true }
         return try await send("POST", "/api/ask", body: body, timeout: 90)
     }

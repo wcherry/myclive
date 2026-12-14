@@ -927,6 +927,52 @@ async fn jobs_are_listed_per_conversation() {
 }
 
 #[tokio::test]
+async fn the_apps_new_chats_are_listed_by_their_first_question() {
+    let app = app(vec![
+        route("interactive"),
+        answer("Old chat."),
+        route("interactive"),
+        answer("New chat."),
+    ]);
+    app.send(api(
+        "/api/ask",
+        Some(TOKEN),
+        json!({"prompt": "first question", "conversation": "ios"}),
+    ))
+    .await;
+    app.send(api(
+        "/api/ask",
+        Some(TOKEN),
+        json!({"prompt": "Plan the weekend", "conversation": "ios:0b7e"}),
+    ))
+    .await;
+
+    let fresh = json_body(
+        app.send(bearer_req(
+            get_req("/api/jobs?conversation=ios:0b7e", None),
+            TOKEN,
+        ))
+        .await,
+    )
+    .await;
+    let jobs = fresh["jobs"].as_array().unwrap();
+    assert_eq!(jobs.len(), 1, "a new chat starts empty");
+    assert_eq!(jobs[0]["prompt"], "Plan the weekend");
+
+    let cookie = app.login().await;
+    let page = text(app.send(get_req("/", Some(&cookie))).await).await;
+    assert!(
+        page.contains("iPhone chat"),
+        "the original chat keeps its name"
+    );
+    assert!(
+        page.contains("Plan the weekend"),
+        "named by its first question"
+    );
+    assert_eq!(page.matches("iPhone · ").count(), 2, "both badged iPhone");
+}
+
+#[tokio::test]
 async fn new_confirmations_are_announced() {
     let app = app(vec![
         route("interactive"),

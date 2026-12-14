@@ -579,6 +579,8 @@ fn conversation_label(
     }
     match c {
         "api:ios" => ("iPhone chat".into(), Some("iPhone")),
+        // The app's later chats ("New chat"): named by their first question.
+        _ if c.starts_with("api:ios:") => (first(), Some("iPhone")),
         "api:assist" => ("Voice (Home Assistant)".into(), Some("Voice")),
         "api:siri" => ("Siri".into(), Some("Siri")),
         "api:mcp" | "mcp" => ("Claude Code and other MCP clients".into(), Some("MCP")),
